@@ -18,6 +18,13 @@ export const site = {
   /** Usuário do Instagram, sem o @ */
   instagram: 'casaulisses', // TODO: confirmar o perfil
 
+  /**
+   * Links dos anúncios nas plataformas de reserva.
+   * Por enquanto apontam para os sites oficiais; troque pelo link do anúncio quando ele for criado.
+   */
+  bookingUrl: 'https://www.booking.com/', // TODO: link do anúncio no Booking.com
+  airbnbUrl: 'https://www.airbnb.com.br/', // TODO: link do anúncio no Airbnb
+
   /** Endereço ou ponto usado no mapa. Troque pelo endereço exato quando quiser. */
   mapQuery: 'Cananéia, SP',
 

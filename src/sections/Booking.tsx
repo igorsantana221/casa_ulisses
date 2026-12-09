@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { photos } from '../config/photos'
+import { site } from '../config/site'
 import { requestAvailability } from '../lib/booking'
 import { Photo } from '../components/ui/Photo'
 import { Reveal } from '../components/ui/Reveal'
@@ -65,6 +67,28 @@ export function Booking() {
                 Consultar disponibilidade pelo WhatsApp
               </button>
               <p className="mt-4 text-center text-[13px] text-areia/60">Você será direcionado para uma conversa no WhatsApp.</p>
+
+              <div className="mt-7 border-t border-linho/15 pt-6">
+                <p className="text-center text-[14px] text-areia/80">Prefere reservar por uma plataforma?</p>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {[
+                    { label: 'Booking.com', href: site.bookingUrl },
+                    { label: 'Airbnb', href: site.airbnbUrl },
+                  ].map((p) => (
+                    <a
+                      key={p.label}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Reservar pelo ${p.label} (abre em nova aba)`}
+                      className="group inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3.5 text-[15px] font-medium text-linho ring-1 ring-linho/35 transition-colors hover:bg-linho hover:text-mata"
+                    >
+                      {p.label}
+                      <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </form>
           </Reveal>
         </div>

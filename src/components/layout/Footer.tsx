@@ -56,6 +56,10 @@ export function Footer() {
                   <InstagramIcon /> @{site.instagram}
                 </a>
               </li>
+              <li className="flex gap-5 pt-1">
+                <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-[15px] text-areia/85 transition-colors hover:text-ouro">Booking.com</a>
+                <a href={site.airbnbUrl} target="_blank" rel="noopener noreferrer" className="text-[15px] text-areia/85 transition-colors hover:text-ouro">Airbnb</a>
+              </li>
             </ul>
           </div>
         </div>
