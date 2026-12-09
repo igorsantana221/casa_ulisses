@@ -1,0 +1,2 @@
+Coloque aqui as fotos reais da Casa Ulisses (de preferência .webp, até ~2400px de largura).
+Depois, indique o arquivo em src/config/photos.ts, no campo src. Exemplo: src: 'fotos/piscina-01.webp'

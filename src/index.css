@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource-variable/figtree/index.css';
+
+@theme {
+  --font-display: 'Marcellus', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Paleta Casa Ulisses */
+  --color-mata: #1e3a2f;       /* verde profundo */
+  --color-mata-escuro: #12261e; /* verde do canal à noite */
+  --color-musgo: #4f6b58;      /* verde médio, textos secundários sobre claro */
+  --color-areia: #e7ddcb;      /* bege areia */
+  --color-areia-clara: #f0ebe0;
+  --color-linho: #f7f6f1;      /* off-white */
+  --color-madeira: #7a5a40;    /* amadeirado */
+  --color-ouro: #b8975a;       /* dourado discreto */
+  --color-tinta: #1a221e;      /* texto */
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-linho font-sans text-tinta;
+    font-feature-settings: 'ss01';
+  }
+  ::selection {
+    background: var(--color-ouro);
+    color: var(--color-linho);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ouro);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .texto {
+    text-wrap: pretty;
+  }
+}

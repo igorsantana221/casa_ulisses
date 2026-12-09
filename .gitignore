@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-arquivo-unico
+# vídeo original (56 MB): o site usa só as versões otimizadas em public/video
+public/video/video_drone.mp4
+midia-original/
