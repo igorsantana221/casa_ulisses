@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { whatsappUrl } from '../config/site'
+import { ArrowUpRight } from 'lucide-react'
+import { site, whatsappUrl } from '../config/site'
 import { HeroVideo } from '../components/ui/HeroVideo'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -20,7 +21,7 @@ export function Hero() {
   })
 
   return (
-    <section ref={ref} id="inicio" className="relative h-[100svh] min-h-[600px] overflow-hidden bg-mata-escuro text-linho">
+    <section ref={ref} id="inicio" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-mata-escuro text-linho">
       <motion.div
         className="absolute inset-0"
         style={reduce ? undefined : { y: imgY }}
@@ -38,7 +39,7 @@ export function Hero() {
 
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: fade }}
-        className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 sm:px-8 sm:pb-28 lg:pb-32"
+        className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-28 pb-20 sm:px-8 sm:pb-24 lg:pb-28"
       >
         <motion.p {...line(0.5)} className="mb-5 flex items-center gap-3 text-[14px] text-areia/90">
           <span className="h-px w-8 bg-ouro" aria-hidden />
@@ -70,6 +71,26 @@ export function Hero() {
           >
             Consultar disponibilidade
           </a>
+        </motion.div>
+
+        <motion.div {...line(1.3)} className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-linho/75">
+          <span className="mr-1 w-full sm:w-auto">Reserve também pelo</span>
+          {[
+            { label: 'Booking.com', href: site.bookingUrl },
+            { label: 'Airbnb', href: site.airbnbUrl },
+          ].map((p) => (
+            <a
+              key={p.label}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Reservar pelo ${p.label} (abre em nova aba)`}
+              className="group inline-flex items-center gap-1 rounded-full bg-linho/10 px-3.5 py-2 font-medium text-linho ring-1 ring-linho/25 backdrop-blur-sm transition-colors hover:bg-linho hover:text-mata"
+            >
+              {p.label}
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+            </a>
+          ))}
         </motion.div>
       </motion.div>
 
